@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Resizer in CM &amp; MM – Resize Photo with DPI | RandomlyTools</title>
+<meta name="description" content="Resize photos in centimeters, millimeters or pixels at your chosen DPI. Preview exact dimensions and download JPG or PNG privately in your browser for forms and printing.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://randomlytools.in/image-resizer-in-cm/">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:title" content="Image Resizer in CM &amp; MM – Resize Photo with DPI">
+<meta property="og:description" content="Set width, height and DPI, then resize and download a photo in JPG or PNG. Free, private browser-based processing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://randomlytools.in/image-resizer-in-cm/">
+<meta property="og:site_name" content="RandomlyTools">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image Resizer in CM & MM","url":"https://randomlytools.in/image-resizer-in-cm/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Modern browser with Canvas, Blob and ES modules","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Resize JPG, PNG and WebP input images to selected dimensions in centimeters, millimeters or pixels, with DPI metadata on JPG and PNG downloads."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://randomlytools.in/"},{"@type":"ListItem","position":2,"name":"Image Resizer in CM & MM","item":"https://randomlytools.in/image-resizer-in-cm/"}]}]}
+</script>
+<style>
+.ir-wrap{max-width:1120px;margin-inline:auto;padding-block:1.75rem 3rem}.ir-wrap .tool-header{max-width:850px;margin:0 auto 1.6rem}
+.ir-workbench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1rem;align-items:start}
+.ir-panel{background:var(--card-bg,#fff);border:1px solid #e2e8f0;border-radius:14px;padding:clamp(1rem,2.2vw,1.5rem);min-width:0}
+.ir-panel h2{font-size:1.15rem;margin:0 0 1rem}.ir-upload{display:block;padding:1.1rem;border:2px dashed #cbd5e1;border-radius:10px;background:#f8fafc}
+.ir-upload input{display:block;width:100%;max-width:100%;margin-top:.65rem;font:inherit;font-size:.9rem}.ir-help{font-size:.88rem;line-height:1.55;color:#475569;margin:.65rem 0}
+.ir-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0}
+.ir-field{min-width:0}.ir-field label{display:block;font-size:.9rem;font-weight:600;margin-bottom:.35rem;color:#172033}
+.ir-field input,.ir-field select{width:100%;min-width:0;border:1px solid #cbd5e1;border-radius:8px;padding:.72rem;background:#fff;color:#172033;font:inherit;min-height:44px}
+.ir-target{padding:.8rem 1rem;background:#eef2ff;border-radius:9px;margin:.8rem 0;color:#312e81;overflow-wrap:anywhere}
+.ir-actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.ir-button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;border:1px solid transparent;border-radius:8px;padding:.7rem 1.15rem;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.ir-primary{background:#4f46e5;color:#fff}.ir-primary:hover{background:#4338ca;color:#fff}.ir-secondary{background:#f1f5f9;color:#172033;border-color:#cbd5e1}
+.ir-button:disabled{opacity:.5;cursor:not-allowed}.ir-button:focus-visible,.ir-field input:focus-visible,.ir-field select:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
+.ir-preview-box{min-height:180px;display:grid;place-items:center;background:#f1f5f9;border-radius:10px;padding:12px;overflow:hidden;text-align:center}
+.ir-preview{max-width:100%;max-height:420px;width:auto;height:auto;object-fit:contain;display:block}
+.ir-wrap [hidden]{display:none!important}.ir-result{padding:.8rem 0;overflow-wrap:anywhere;font-size:.9rem}
+.ir-info{border-left:3px solid #4f46e5;background:#eef2ff;color:#252a55;padding:.8rem 1rem;border-radius:6px;margin:0 0 1.2rem;font-size:.93rem}
+.ir-wrap .content-section{margin-top:2rem}.ir-wrap .article-content{overflow-wrap:break-word}.ir-wrap .ir-table{width:100%;overflow-x:auto}.ir-table table{width:100%;border-collapse:collapse}.ir-table th,.ir-table td{text-align:left;padding:.65rem;border-bottom:1px solid #e2e8f0}
+.ir-faq details{border-bottom:1px solid #e2e8f0;padding:.8rem 0}.ir-faq summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){.ir-workbench{grid-template-columns:minmax(0,1fr)}.ir-wrap .tool-header h1{font-size:clamp(1.6rem,6vw,2rem);line-height:1.2}.ir-wrap .tool-header .section-subtitle{font-size:.95rem}.ir-preview-box{min-height:145px}}
+@media(max-width:390px){.ir-fields{grid-template-columns:minmax(0,1fr);gap:.75rem}.ir-actions .ir-button{width:100%}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="brand"><span class="brand-icon">R</span><span class="brand-text">Randomly<span>Tools</span></span></a>
+    <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav class="nav-links">
+      <a href="/">All Tools</a><a href="/random-name-generator/">Names</a><a href="/random-number-picker/">Numbers</a><a href="/random-discord-name-generator/">Usernames</a><a href="/random-company-brand-name-generator/">Brands</a><a href="/student-tools/">Student Tools</a><a href="/csc-tools/">CSC Tools</a><a href="/articles/">Articles</a><a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="container ir-wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Image Resizer in CM &amp; MM</span></nav>
+<div class="tool-header">
+  <h1>Image Resizer in CM &amp; MM</h1>
+  <p class="section-subtitle">Resize a photo or signature to exact pixel dimensions using centimeters, millimeters and your chosen DPI. Preview and download a JPG or PNG image.</p>
+</div>
+<p class="ir-info"><strong>Private processing on your device.</strong> Your selected image is not uploaded to a RandomlyTools image-processing server.</p>
+<noscript><p>Enable JavaScript to resize images in your browser.</p></noscript>
+<section class="ir-workbench" aria-label="Image resizer">
+  <div class="ir-panel">
+    <h2>Choose image and dimensions</h2>
+    <label class="ir-upload" for="ir-file"><strong>Select JPG, PNG or WebP</strong><br><span class="ir-help">Maximum 25 MB; up to 40 megapixels.</span><input id="ir-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <p id="ir-original" class="ir-help" aria-live="polite">No image selected.</p>
+    <div class="ir-fields">
+      <div class="ir-field"><label for="ir-width">Width</label><input id="ir-width" type="number" min="0.001" step="any" value="3.5" inputmode="decimal"></div>
+      <div class="ir-field"><label for="ir-height">Height</label><input id="ir-height" type="number" min="0.001" step="any" value="4.5" inputmode="decimal"></div>
+      <div class="ir-field"><label for="ir-unit">Unit</label><select id="ir-unit"><option value="cm">Centimeters (cm)</option><option value="mm">Millimeters (mm)</option><option value="px">Pixels (px)</option></select></div>
+      <div class="ir-field"><label for="ir-dpi">DPI / PPI</label><input id="ir-dpi" type="number" min="1" max="1200" step="1" value="300" inputmode="numeric"></div>
+      <div class="ir-field"><label for="ir-fit">Resize mode</label><select id="ir-fit"><option value="contain">Fit (add margins)</option><option value="cover">Crop to fill</option><option value="stretch">Stretch (may distort)</option></select></div>
+      <div class="ir-field"><label for="ir-format">Download format</label><select id="ir-format"><option value="image/jpeg">JPG / JPEG</option><option value="image/png">PNG</option></select></div>
+      <div class="ir-field"><label for="ir-quality">JPEG quality (%)</label><input id="ir-quality" type="number" min="10" max="100" step="1" value="92" inputmode="numeric"></div>
+    </div>
+    <p class="ir-help">Fit keeps the whole image and adds margins; Crop fills the target and may cut off edges. JPEG margins are white; PNG margins are transparent.</p>
+    <div class="ir-target"><strong>Target dimensions: </strong><span id="ir-pixels" aria-live="polite">413 × 531 pixels</span></div>
+    <div class="ir-actions"><button id="ir-resize" class="ir-button ir-primary" type="button" disabled>Resize image</button><button id="ir-reset" class="ir-button ir-secondary" type="button">Reset</button></div>
+    <p id="ir-status" class="ir-help" role="status" aria-live="polite">Choose an image to start.</p>
+  </div>
+  <div class="ir-panel">
+    <h2>Preview &amp; download</h2>
+    <div class="ir-preview-box"><img id="ir-preview" class="ir-preview" alt="Resized image preview" hidden><span id="ir-preview-message" class="ir-help">Your preview appears after resizing.</span></div>
+    <p id="ir-result" class="ir-result" aria-live="polite">Your resized image will appear here.</p>
+    <a id="ir-download" class="ir-button ir-primary" download hidden>Download resized image</a>
+    <p class="ir-help">Need a file under a particular KB limit? Use the <a href="/image-compressor/">Image Compressor to KB</a> separately, and confirm that compression has not changed your required dimensions.</p>
+  </div>
+</section>
+<section class="content-section"><article class="article-content">
+<h2>How to resize an image in centimeters or millimeters</h2>
+<ol><li>Select a JPG, PNG or WebP image from your device.</li><li>Enter the target width and height, then choose cm, mm or px.</li><li>Set the DPI from your printing or application instructions. The target pixel dimensions appear immediately.</li><li>Choose Fit to keep the complete image or Crop to fill the frame. Choose JPG for photographs or PNG for lossless output.</li><li>Select Resize image, check the preview and download the result.</li></ol>
+<h2>CM to pixels and MM to pixels at a given DPI</h2>
+<p>Digital images contain pixels, while centimeters and millimeters describe physical size. The conversion uses the resolution in pixels per inch (often called DPI in photo specifications). The nearest whole pixel is used for each dimension.</p>
+<p><strong>Pixels = centimeters ÷ 2.54 × DPI</strong><br><strong>Pixels = millimeters ÷ 25.4 × DPI</strong></p>
+<div class="ir-table"><table><thead><tr><th scope="col">Example physical size</th><th scope="col">At 150 DPI</th><th scope="col">At 300 DPI</th></tr></thead><tbody><tr><td>3.5 × 4.5 cm</td><td>207 × 266 px</td><td>413 × 531 px</td></tr><tr><td>4 × 2 cm</td><td>236 × 118 px</td><td>472 × 236 px</td></tr><tr><td>50 × 50 mm</td><td>295 × 295 px</td><td>591 × 591 px</td></tr></tbody></table></div>
+<p>These are mathematical examples, not universal passport or exam photo requirements.</p>
+<h2>Resize photos for forms, signatures and printing</h2>
+<p>If an application specifies a photo or signature in centimeters and a resolution, enter those exact values. Some portals instead check pixel dimensions, file size, background, format or the age of the photo. Always use the latest instructions for the particular application; this tool cannot certify acceptance.</p>
+<p>For printing, the downloaded JPEG or PNG contains density metadata matching the selected DPI (PNG stores the nearest pixels-per-meter value). A printer or print dialog may override that metadata, so choose actual size or the requested dimensions in your print settings. Increasing DPI or enlarging a small image does not restore missing detail.</p>
+<h2>Image size versus file size</h2>
+<p>Changing width and height sets the number of pixels. The downloaded number of KB depends on the image content, format and encoding. This tool never silently reduces your requested dimensions to meet a KB target. If a form also has a file-size limit, use the <a href="/image-compressor/">image compressor</a> and check the resulting dimensions again.</p>
+<h2>Frequently asked questions</h2>
+<div class="ir-faq">
+<details><summary>Can I resize a photo to 3.5 × 4.5 cm?</summary><p>Yes. Choose cm, enter 3.5 and 4.5, and set the required DPI. At 300 DPI, the output is 413 × 531 pixels after rounding.</p></details>
+<details><summary>Does changing DPI affect pixel dimensions?</summary><p>Yes when the unit is cm or mm. If you select pixels, width and height remain fixed while the chosen DPI changes the physical-size metadata.</p></details>
+<details><summary>Will my photo be uploaded?</summary><p>No. The resize uses your browser's image decoder and canvas, and downloads are created on this device.</p></details>
+<details><summary>Can I make a signature smaller without stretching it?</summary><p>Choose Fit to preserve the proportions of the signature inside the exact target dimensions. Select Crop only when you are sure important edges will not be cut off.</p></details>
+<details><summary>Does this tool compress an image to 20 KB?</summary><p>It reports the output file size but does not promise a particular KB limit. Use the separate <a href="/image-compressor/">Image Compressor to KB</a> for that task.</p></details>
+</div>
+<h2>Related tools</h2><ul><li><a href="/image-compressor/">Image Compressor to KB</a></li><li><a href="/csc-tools/">CSC Tools for digital service centres</a></li><li><a href="/student-tools/">Student Tools</a></li></ul>
+</article></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="/" class="brand"><span class="brand-icon">R</span><span class="brand-text">Randomly<span>Tools</span></span></a><p>Simple Random Tools for Everyday Use. Fast, free, and privacy-focused client-side generators.</p></div>
+      <div class="footer-column"><h4>Popular Tools</h4><ul><li><a href="/random-name-generator/">Random Name Generator</a></li><li><a href="/random-number-picker/">Random Number Picker</a></li><li><a href="/age-calculator/">Age Calculator</a></li><li><a href="/json-formatter/">JSON Formatter</a></li><li><a href="/random-company-brand-name-generator/">Brand Name Generator</a></li></ul></div>
+      <div class="footer-column"><h4>More Tools</h4><ul><li><a href="/csc-tools/">CSC Tools</a></li><li><a href="/student-tools/">Student Tools</a></li><li><a href="/download-upload-time-calculator/">Download &amp; Upload Time</a></li><li><a href="/internet-speed-test/">Internet Speed Test</a></li><li><a href="/percentage-calculator-for-marks/">Marks Percentage Calculator</a></li></ul></div>
+      <div class="footer-column"><h4>Trust &amp; Legal</h4><ul><li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 RandomlyTools. All rights reserved. Free utilities for personal and commercial inspiration.</p><p>Built for speed and user privacy.</p></div>
+  </div>
+</footer>
+<script src="/assets/js/core/ui.js" defer></script>
+<script type="module" src="./resizer-ui.mjs"></script>
+</body>
+</html>
