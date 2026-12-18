@@ -94,6 +94,5 @@ function findRecipes(){const wanted=[...selected];const meal=document.getElement
 document.getElementById('findRecipes').addEventListener('click',findRecipes);document.getElementById('clearAll').addEventListener('click',()=>{selected.clear();renderGroups();renderSelected();results.innerHTML='<div class="empty-results"><div class="empty-icon">🍽️</div><p>Add a few ingredients and click <strong>Find Recipes</strong>.</p></div>';status.textContent='';copyBtn.disabled=true;});copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copyBtn.dataset.text||'');status.textContent='Results copied.';}catch(e){status.textContent='Copy is not available in this browser.';}});renderGroups();renderSelected();
 </script>
 <script src="/assets/js/core/ui.js"></script>
-<script src="/assets/js/main.js"></script>
 </body>
 </html>
