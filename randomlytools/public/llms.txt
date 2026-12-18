@@ -23,7 +23,6 @@
 - Attendance Calculator: https://randomlytools.in/attendance-calculator/ — Calculate attendance percentage and attendance targets.
 - Pipe Size Calculator: https://randomlytools.in/pipe-size-calculator/ — Calculate pipe diameter, velocity and flow from entered dimensions and units.
 - Percentage Calculator for Marks: https://randomlytools.in/percentage-calculator-for-marks/ — Calculate marks percentage, overall percentage and target marks.
-- Download Pinterest Video from Link: https://randomlytools.in/download-pinterest-video-from-link/ — Check a public Pinterest Pin link and prepare the supported video download workflow.
 
 ## Pinterest Video Tool
 
