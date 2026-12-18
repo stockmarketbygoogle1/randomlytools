@@ -61,7 +61,7 @@ const extraSidebar = `
       <li><a href="/random-instagram-username-generator/">📱 Instagram Username Generator</a></li>
       <li><a href="/random-company-brand-name-generator/">🏢 Company &amp; Brand Name Generator</a></li>
       <li><a href="/random-shop-name-generator/">🏪 Random Shop Name Generator</a></li>
-      <li><a href="/random-number-generator/">🎲 Random Number Generator</a></li>
+      <li><a href="/random-dog-name-generator/">🐶 Random Dog Name Generator</a></li>
       <li><a href="/random-name-generator/">✨ Random Name Generator</a></li>
       <li><a href="/random-country-generator/">🌎 Random Country Generator</a></li>
     </ul>
