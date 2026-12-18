@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const output = path.join(root, 'dist');
 
+// Opt in explicitly after an ad-format review. MultiTag serves intrusive formats as well.
+const enableMonetagMultitag = process.env.ENABLE_MONETAG_MULTITAG === '1';
+
 const cricketContent = {
   'cricket-qualification-calculator': `
 <section class="article-content cricket-seo-expansion">
@@ -157,8 +160,13 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
 // /public so copy it explicitly to /dist/sw.js without changing any other assets.
 const monetagSwSource = path.join(root, 'public', 'sw.js');
 const monetagSwTarget = path.join(output, 'sw.js');
-if (fs.existsSync(monetagSwSource)) {
+if (enableMonetagMultitag && fs.existsSync(monetagSwSource)) {
   fs.copyFileSync(monetagSwSource, monetagSwTarget);
+} else {
+  // Retire the existing Monetag worker on its next update, without loading its third-party code.
+  const retiredWorker = "self.addEventListener('install', () => self.skipWaiting());\nself.addEventListener('activate', event => event.waitUntil(self.registration.unregister()));\n";
+  fs.writeFileSync(monetagSwTarget, retiredWorker, 'utf8');
+  fs.writeFileSync(path.join(output, 'public', 'sw.js'), retiredWorker, 'utf8');
 }
 
 for (const [slug, addition] of Object.entries(cricketContent)) {
@@ -179,26 +187,28 @@ for (const [slug, addition] of Object.entries(cricketContent)) {
 
 // Add Monetag Multitag to every generated HTML page so the ad format is available site-wide.
 const monetagTag = '<script src="https://quge5.com/88/tag.min.js" data-zone="284179" async data-cfasync="false"></script>';
-for (const file of fs.readdirSync(output, { withFileTypes: true })) {
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const filePath = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(filePath);
-      else if (entry.isFile() && entry.name.endsWith('.html')) {
-        const html = fs.readFileSync(filePath, 'utf8');
-        if (html.includes('https://quge5.com/88/tag.min.js')) continue;
-        if (!html.includes('</head>')) throw new Error(`Could not find </head> in ${filePath}`);
-        fs.writeFileSync(filePath, html.replace('</head>', monetagTag + '\n</head>'), 'utf8');
+if (enableMonetagMultitag) {
+  for (const file of fs.readdirSync(output, { withFileTypes: true })) {
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const filePath = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(filePath);
+        else if (entry.isFile() && entry.name.endsWith('.html')) {
+          const html = fs.readFileSync(filePath, 'utf8');
+          if (html.includes('https://quge5.com/88/tag.min.js')) continue;
+          if (!html.includes('</head>')) throw new Error(`Could not find </head> in ${filePath}`);
+          fs.writeFileSync(filePath, html.replace('</head>', monetagTag + '\n</head>'), 'utf8');
+        }
       }
-    }
-  };
-  const rootPath = path.join(output, file.name);
-  if (file.isDirectory()) walk(rootPath);
-  else if (file.isFile() && file.name.endsWith('.html')) {
-    const html = fs.readFileSync(rootPath, 'utf8');
-    if (!html.includes('https://quge5.com/88/tag.min.js')) {
-      if (!html.includes('</head>')) throw new Error(`Could not find </head> in ${rootPath}`);
-      fs.writeFileSync(rootPath, html.replace('</head>', monetagTag + '\n</head>'), 'utf8');
+    };
+    const rootPath = path.join(output, file.name);
+    if (file.isDirectory()) walk(rootPath);
+    else if (file.isFile() && file.name.endsWith('.html')) {
+      const html = fs.readFileSync(rootPath, 'utf8');
+      if (!html.includes('https://quge5.com/88/tag.min.js')) {
+        if (!html.includes('</head>')) throw new Error(`Could not find </head> in ${rootPath}`);
+        fs.writeFileSync(rootPath, html.replace('</head>', monetagTag + '\n</head>'), 'utf8');
+      }
     }
   }
 }
